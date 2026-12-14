@@ -1,0 +1,44 @@
+#include <Wire.h>
+#include <Adafruit_Sensor.h>
+#include <DHT.h>
+#include <Adafruit_BMP280.h>
+
+// --- Pair A: DHT22 (GPIO 4) ---
+#define DHTPIN 4
+#define DHTTYPE DHT22
+DHT dht(DHTPIN, DHTTYPE);
+
+// --- Pair B: BMP280 (I2C SDA=21, SCL=22) ---
+Adafruit_BMP280 bmp;
+
+void setup() {
+  Serial.begin(115200);
+  while (!Serial) {
+    delay(10);
+  }
+
+  Serial.println("Initializing Weather Station...");
+
+  // TODO (Pair A): Initialize DHT22 here
+  // TODO (Pair B): Initialize BMP280 here
+}
+
+void loop() {
+  float temperature = 0.0;
+  float humidity = 0.0;
+  float pressure = 0.0;
+
+  // TODO (Pair A): Read temperature & humidity from DHT22
+  // TODO (Pair B): Read pressure (and temp) from BMP280
+
+  // Standardized Serial output format
+  Serial.print("Temp: ");
+  Serial.print(temperature, 1);
+  Serial.print(" °C | Humidity: ");
+  Serial.print(humidity, 0);
+  Serial.print("% | Pressure: ");
+  Serial.print(pressure, 0);
+  Serial.println(" hPa");
+
+  delay(2000);
+}
