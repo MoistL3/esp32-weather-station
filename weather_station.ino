@@ -20,6 +20,7 @@ void setup() {
   Serial.println("Initializing Weather Station...");
 
   // TODO (Pair A): Initialize DHT22 here
+  dht.begin();
 
   // TODO (Pair B): Initialize BMP280 here
   if (!bmp.begin(0x76)) {
@@ -42,6 +43,14 @@ void loop() {
   float pressure = 0.0;
 
   // TODO (Pair A): Read temperature & humidity from DHT22
+  humidity = dht.readHumidity();
+  temperature = dht.readTemperature();
+
+  if (isnan(humidity) || isnan(temperature)) {
+    Serial.println("sensor error");
+    delay(2000);
+    return;
+  }
 
   // TODO (Pair B): Read pressure (and temp) from BMP80
   float tempBMP = bmp.readTemperature();
