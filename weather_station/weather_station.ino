@@ -20,7 +20,20 @@ void setup() {
   Serial.println("Initializing Weather Station...");
 
   // TODO (Pair A): Initialize DHT22 here
+  dht.begin();
   // TODO (Pair B): Initialize BMP280 here
+  if (!bmp.begin(0x76)) {
+    if (!bmp.begin(0x77)) {
+      Serial.println("Error: Could not find BMP280 sensor!");
+      while (1) delay(10);
+    }
+  }
+
+  bmp.setSampling(Adafruit_BMP280::MODE_NORMAL,
+                  Adafruit_BMP280::SAMPLING_X2,
+                  Adafruit_BMP280::SAMPLING_X16,
+                  Adafruit_BMP280::FILTER_X16,
+                  Adafruit_BMP280::STANDBY_MS_500);
 }
 
 void loop() {
@@ -29,7 +42,17 @@ void loop() {
   float pressure = 0.0;
 
   // TODO (Pair A): Read temperature & humidity from DHT22
+  humidity = dht.readHumidity();
+  temperature = dht.readTemperature();
+
+  if (isnan(humidity) || isnan(temperature)) {
+    Serial.println("sensor error");
+    delay(2000);
+    return;
+  }
   // TODO (Pair B): Read pressure (and temp) from BMP280
+  float tempBMP = bmp.readTemperature();
+  pressure = bmp.readPressure() / 100.0F;
 
   // Standardized Serial output format
   Serial.print("Temp: ");
